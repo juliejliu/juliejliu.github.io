@@ -1,0 +1,11 @@
+# 只提交网站运行真正需要的文件。
+# 其余一律留在本地：笔记、简历、原图、预览文件、编辑器配置。
+*.md
+*.pdf
+*-full.jpg
+preview*.html
+intro-options.html
+research-options.html
+.claude/
+assets/og-card.html
+.DS_Store

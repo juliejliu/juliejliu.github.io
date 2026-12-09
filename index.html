@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ========================================================================
+     这里是唯一一处在 content.js 之外、你可能偶尔需要改的地方：
+     网页标题、搜索引擎描述、以及把链接贴到微信/Slack/Twitter 时的预览文字。
+     改完下面 5 行就够了，其余不用动。
+     ===================================================================== -->
+<title>Jiarui (Julie) Liu — Bioengineering, Harvard SEAS</title>
+<meta name="description" content="Jiarui (Julie) Liu is a PhD student in Bioengineering at Harvard SEAS, studying how human cells acquire, maintain, and change their identity using human pluripotent stem cell–derived models and bioengineering tools.">
+<meta property="og:title" content="Jiarui (Julie) Liu">
+<meta property="og:description" content="PhD student in Bioengineering at Harvard SEAS. I study how human cells acquire, maintain, and change their identity, using human pluripotent stem cell–derived models and bioengineering tools.">
+<meta property="og:image" content="https://juliejliu.github.io/assets/og.png">
+<meta property="og:url" content="https://juliejliu.github.io/">
+<link rel="canonical" href="https://juliejliu.github.io/">
+<!-- 上面那张是分享预览图（assets/og.png），纯文字，没有头像。
+     微信 / X 这类平台只认完整网址，所以这里写死了网站地址。
+     ⚠️ 如果以后换了网址（比如接了自己的域名），上面这三行要一起改。 -->
+<!-- ===================================================================== -->
+
+<meta property="og:type" content="profile">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAF8F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121413" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' x='2' font-size='26' font-family='Georgia,serif'>J</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+<!-- 整个首屏区域共用这一层底图：它固定不动，所以开场屏和首屏之间没有背景接缝 -->
+<div class="backdrop" id="backdrop" aria-hidden="true"></div>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="nav__mark" href="#top"><span>Jiarui (Julie) Liu</span></a>
+    <nav aria-label="Sections">
+      <ul class="nav__list" id="nav-list"></ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 开场屏：只有名字。文字在 content.js 的 intro 里，想关掉把 show 改成 false -->
+  <section class="intro" id="intro">
+    <div class="intro__inner wrap">
+      <div class="intro__rule"></div>
+      <p class="intro__name" id="intro-name"></p>
+      <div class="intro__foot">
+        <p class="intro__meta" id="intro-meta"></p>
+        <p class="intro__cue" id="intro-cue"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero" id="top">
+
+    <div class="hero__inner wrap">
+      <div class="hero__text">
+        <p class="hero__name" id="hero-name"></p>
+        <h1 class="hero__tagline" id="hero-tagline"></h1>
+        <p class="hero__affil"><span id="hero-affiliation"></span><br><span class="muted" id="hero-previously"></span></p>
+        <p class="hero__status" id="hero-status"></p>
+        <p class="hero__cta"><a class="btn" id="hero-cta" href="#contact"></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--first" id="about">
+    <div class="wrap">
+      <p class="eyebrow"><span class="num">01</span> <span id="about-heading"></span></p>
+      <div class="about__grid">
+        <div class="prose" id="about-body"></div>
+        <aside class="edu" aria-label="Education">
+          <h2 class="edu__title">Education</h2>
+          <ol class="edu__list" id="education-list"></ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="interests">
+    <div class="wrap">
+      <p class="eyebrow"><span class="num">02</span> <span id="interests-heading"></span></p>
+      <blockquote class="question"><p id="interests-question"></p></blockquote>
+      <p class="lede lede--tight" id="interests-intro"></p>
+      <ul class="cards" id="interest-cards"></ul>
+    </div>
+  </section>
+
+  <section class="section" id="research">
+    <div class="wrap">
+      <p class="eyebrow"><span class="num">03</span> <span id="research-heading"></span></p>
+      <p class="lede" id="research-intro"></p>
+      <div class="chapters" id="chapter-list"></div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="publications">
+    <div class="wrap">
+      <p class="eyebrow"><span class="num">04</span> <span id="publications-heading"></span></p>
+      <ol class="pubs" id="pub-list"></ol>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="wrap">
+      <p class="eyebrow"><span class="num">05</span> <span id="skills-heading"></span></p>
+      <dl class="skills" id="skill-list"></dl>
+    </div>
+  </section>
+
+  <section class="section section--compact" id="honors">
+    <div class="wrap">
+      <p class="eyebrow"><span class="num">06</span> <span id="honors-heading"></span></p>
+      <div class="honors" id="honor-list"></div>
+    </div>
+  </section>
+
+  <section class="section section--contact" id="contact">
+    <div class="wrap">
+      <p class="eyebrow"><span class="num">07</span> <span id="contact-heading"></span></p>
+      <p class="contact__blurb" id="contact-blurb"></p>
+      <p class="contact__email"><a id="contact-email" href="#"></a></p>
+      <ul class="contact__links" id="contact-links"></ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p id="footer-text"></p>
+  </div>
+</footer>
+
+<script src="content.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
