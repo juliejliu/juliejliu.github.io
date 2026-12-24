@@ -1,0 +1,10 @@
+*.md
+*.pdf
+*-full.jpg
+preview*.html
+intro-options.html
+research-options.html
+.claude/
+assets/og-card.html
+local/
+.DS_Store
