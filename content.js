@@ -27,6 +27,28 @@ const CONTENT = {
     photoAlt: "Portrait of Jiarui (Julie) Liu"
   },
 
+  stats: {
+    show: true,
+
+    live: {
+      source: "openalex",
+      dois: [
+        "10.26599/CO.2025.9410010",
+        "10.1007/s11427-024-2801-x",
+        "10.1016/j.stem.2024.10.015"
+      ]
+    },
+
+    items: [
+      { live: "citations", value: "73",   label: "Citations" },
+      { live: "hindex",    value: "3",    label: "h-index" },
+      { live: "papers",    value: "3",    label: "Publications" },
+      { live: "",          value: "42.4", label: "RG Score" }
+    ],
+
+    note: "Citations, h-index and publication count update automatically from [OpenAlex](https://openalex.org). Research Interest Score from [ResearchGate](https://www.researchgate.net/profile/Jiarui-Julie-Liu), December 2026."
+  },
+
   about: {
     heading: "About",
 

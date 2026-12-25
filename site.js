@@ -149,6 +149,51 @@
   }
   document.querySelector(".hero__inner").classList.add("hero__inner--nophoto");
 
+  var statsBox = $("stats");
+  if (statsBox && C.stats && C.stats.show) {
+    var statNodes = {};
+
+    C.stats.items.forEach(function (item) {
+      var fig = el("div", "stat");
+      var v = el("span", "stat__value", item.value);
+      fig.appendChild(v);
+      fig.appendChild(el("span", "stat__label", item.label));
+      statsBox.appendChild(fig);
+      if (item.live) statNodes[item.live] = v;
+    });
+
+    if (C.stats.note) {
+      var note = el("p", "stats__note");
+      linkify(note, C.stats.note);
+      statsBox.appendChild(note);
+    }
+
+    var live = C.stats.live;
+    if (live && live.dois && live.dois.length && window.fetch) {
+      var url = "https://api.openalex.org/works?per-page=100&select=cited_by_count&filter=doi:" +
+                live.dois.join("|");
+      fetch(url)
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (!data || !data.results || !data.results.length) return;
+          var counts = data.results.map(function (w) { return w.cited_by_count || 0; })
+                                   .sort(function (a, b) { return b - a; });
+          var total = 0, h = 0;
+          counts.forEach(function (c, i) { total += c; if (c >= i + 1) h = i + 1; });
+          var fresh = { citations: total, hindex: h, papers: counts.length };
+          Object.keys(statNodes).forEach(function (k) {
+            if (fresh[k] === undefined) return;
+            if (String(fresh[k]) === statNodes[k].textContent) return;
+            statNodes[k].textContent = String(fresh[k]);
+            statNodes[k].classList.add("stat__value--fresh");
+          });
+        })
+        .catch(function () {});
+    }
+  } else if (statsBox) {
+    statsBox.remove();
+  }
+
   setText("about-heading", C.about.heading);
   var aboutBody = $("about-body");
   C.about.paragraphs.forEach(function (p) {
@@ -415,7 +460,7 @@
   if (!reduce && "IntersectionObserver" in window) {
     var targets = document.querySelectorAll(
       ".hero__name, .hero__tagline, .hero__affil, .hero__status, .hero__cta, " +
-      ".section .eyebrow, .question, .lede, .about__grid, .card, .edu__item, " +
+      ".section .eyebrow, .question, .lede, .stat, .about__grid, .card, .edu__item, " +
       ".project, .pub, .skill, .honor, .contact__blurb, .contact__email, .contact__links"
     );
     var io = new IntersectionObserver(function (entries) {
