@@ -40,13 +40,12 @@ const CONTENT = {
     },
 
     items: [
-      { live: "citations", value: "73",   label: "Citations" },
-      { live: "hindex",    value: "3",    label: "h-index" },
-      { live: "papers",    value: "3",    label: "Publications" },
-      { live: "",          value: "42.4", label: "RG Score" }
+      { live: "papers",    value: "3",  label: "Publications" },
+      { live: "citations", value: "73", label: "Citations" },
+      { live: "hindex",    value: "3",  label: "h-index" }
     ],
 
-    note: "Citations, h-index and publication count update automatically from [OpenAlex](https://openalex.org). Research Interest Score from [ResearchGate](https://www.researchgate.net/profile/Jiarui-Julie-Liu), December 2026."
+    note: "Updated automatically from [OpenAlex](https://openalex.org)."
   },
 
   about: {
