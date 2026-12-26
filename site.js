@@ -65,7 +65,7 @@
 
       line.split(/(\([^)]*\))/g).forEach(function (part) {
         if (!part) return;
-        if (part.charAt(0) === "(") iName.appendChild(el("em", "intro__paren", part));
+        if (part.charAt(0) === "(") iName.appendChild(el("span", "intro__paren", part));
         else iName.appendChild(document.createTextNode(part));
       });
     });
@@ -149,6 +149,8 @@
   }
   document.querySelector(".hero__inner").classList.add("hero__inner--nophoto");
 
+  var pubCites = {};
+
   var statsBox = $("stats");
   if (statsBox && C.stats && C.stats.show) {
     var statNodes = {};
@@ -170,12 +172,19 @@
 
     var live = C.stats.live;
     if (live && live.dois && live.dois.length && window.fetch) {
-      var url = "https://api.openalex.org/works?per-page=100&select=cited_by_count&filter=doi:" +
+      var url = "https://api.openalex.org/works?per-page=100&select=doi,cited_by_count&filter=doi:" +
                 live.dois.join("|");
       fetch(url)
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (data) {
           if (!data || !data.results || !data.results.length) return;
+          data.results.forEach(function (w) {
+            var key = (w.doi || "").toLowerCase().replace(/^https?:\/\/(dx\.)?doi\.org\//, "");
+            var node = pubCites[key];
+            if (!node || !w.cited_by_count) return;
+            node.textContent = w.cited_by_count + (w.cited_by_count === 1 ? " citation" : " citations");
+            node.classList.add("pub__cites--on");
+          });
           var counts = data.results.map(function (w) { return w.cited_by_count || 0; })
                                    .sort(function (a, b) { return b - a; });
           var total = 0, h = 0;
@@ -197,7 +206,9 @@
   setText("about-heading", C.about.heading);
   var aboutBody = $("about-body");
   C.about.paragraphs.forEach(function (p) {
-    aboutBody.appendChild(el("p", null, p));
+    var para = el("p");
+    bold(para, p);
+    aboutBody.appendChild(para);
   });
 
   var eduList = $("education-list");
@@ -351,11 +362,14 @@
   C.publications.items.forEach(function (p) {
     var li = el("li", "pub");
 
-    var authors = el("p", "pub__authors");
-    bold(authors, p.authors);
-    li.appendChild(authors);
+    var rail = el("div", "pub__rail");
+    rail.appendChild(el("span", "pub__venue", p.venue));
+    rail.appendChild(el("span", "pub__year", p.year));
+    li.appendChild(rail);
 
-    var titleP = el("p", "pub__title");
+    var main = el("div", "pub__main");
+
+    var titleP = el("h3", "pub__title");
     if (p.link) {
       var a = el("a", "pub__link", p.title);
       a.href = p.link;
@@ -365,16 +379,21 @@
     } else {
       titleP.textContent = p.title;
     }
-    li.appendChild(titleP);
+    main.appendChild(titleP);
+
+    var authors = el("p", "pub__authors");
+    bold(authors, p.authors);
+    main.appendChild(authors);
 
     var meta = el("p", "pub__meta");
+    if (p.note) meta.appendChild(el("span", "pub__cite", p.note));
+    var cites = el("span", "pub__cites");
+    meta.appendChild(cites);
+    main.appendChild(meta);
 
-    meta.appendChild(el("em", "pub__venue", p.venue));
-    meta.appendChild(document.createTextNode(". "));
-    meta.appendChild(el("strong", null, p.year));
-    if (p.note) meta.appendChild(document.createTextNode(". " + p.note));
-    li.appendChild(meta);
+    if (p.doi) pubCites[p.doi.toLowerCase()] = cites;
 
+    li.appendChild(main);
     pubs.appendChild(li);
   });
 

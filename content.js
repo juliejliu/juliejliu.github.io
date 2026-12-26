@@ -52,9 +52,9 @@ const CONTENT = {
     heading: "About",
 
     paragraphs: [
-      "I am drawn to questions at the intersection of fundamental biology and human health—particularly how understanding and directing the behavior of human cells, especially pluripotent stem cells, can open new possibilities for treating disease.",
-      "At Peking University, where I earned my undergraduate degree in Medicine, I conducted laboratory research at the Peking University Health Science Center and completed my clinical training at Peking University First Hospital. Working across these settings sparked my interest in translational medicine and in how insights from fundamental biology can be translated into new ways of understanding and treating disease.",
-      "I am now a first-year Ph.D. student in Bioengineering at the Harvard John A. Paulson School of Engineering and Applied Sciences, where I hope to continue exploring the logic of cell identity—and its implications for human health and disease."
+      "I am drawn to questions at the intersection of fundamental biology and human health—particularly how understanding and **directing the behavior of human cells**, especially pluripotent stem cells, can open new possibilities for treating disease.",
+      "At Peking University, where I earned my undergraduate degree in Medicine, I conducted laboratory research at the Peking University Health Science Center and completed my clinical training at Peking University First Hospital. Working across these settings sparked my interest in **translational medicine** and in how insights from fundamental biology can be translated into new ways of understanding and treating disease.",
+      "I am now a first-year Ph.D. student in Bioengineering at the Harvard John A. Paulson School of Engineering and Applied Sciences, where I hope to continue exploring **the logic of cell identity**—and its implications for human health and disease."
     ],
 
     education: [
@@ -209,27 +209,30 @@ const CONTENT = {
 
     items: [
       {
-        authors: "**Liu J.**, ..., Wang K.",
-        title: "Evolving from organoid to assembloid with enhanced cellular interactions.",
+        authors: "**Liu J.**, Shi Y., Shen X., Zhang W., Wang X., Wang K.",
+        title: "Evolving from organoid to assembloid with enhanced cellular interactions",
         venue: "Cell Organoid",
         year: "2025",
-        note: "Published online.",
+        note: "Published online",
+        doi: "10.26599/CO.2025.9410010",
         link: "https://doi.org/10.26599/CO.2025.9410010"
       },
       {
-        authors: "Hong Y., **Liu J.**, ..., Wang K.",
-        title: "Pluripotent stem cell-derived cardiomyocyte transplantation: marching from bench to bedside.",
+        authors: "Hong Y., **Liu J.**, Wang W., Li H., Kong W., Li X., Zhang W., Pahlavan S., Tang Y., Wang X., Wang K.",
+        title: "Pluripotent stem cell-derived cardiomyocyte transplantation: marching from bench to bedside",
         venue: "Science China Life Sciences",
         year: "2025",
-        note: "68(9): 2568–2590.",
+        note: "68(9): 2568–2590",
+        doi: "10.1007/s11427-024-2801-x",
         link: "https://doi.org/10.1007/s11427-024-2801-x"
       },
       {
-        authors: "Pan Z., ..., **Liu J.**, ..., Wang K.",
-        title: "Generation of iPSC-derived human venous endothelial cells for the modeling of vascular malformations and drug discovery.",
+        authors: "Pan Z., Yao Q., Kong W., Ma X., Tian L., …, **Liu J.**, …, Xie Z., Kong W., Wang X., Wang K.",
+        title: "Generation of iPSC-derived human venous endothelial cells for the modeling of vascular malformations and drug discovery",
         venue: "Cell Stem Cell",
         year: "2025",
-        note: "32(2): 227–245.e9.",
+        note: "32(2): 227–245.e9",
+        doi: "10.1016/j.stem.2024.10.015",
         link: "https://doi.org/10.1016/j.stem.2024.10.015"
       }
     ]
