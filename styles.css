@@ -1,17 +1,17 @@
 :root {
-  --paper:      #FAF8F4;
-  --paper-tint: #F2EFE8;
+  --paper:      #FFFFFF;
+  --paper-tint: #F3F3F2;
   --card:       #FFFFFF;
-  --ink:        #151917;
-  --ink-soft:   #585E59;
-  --ink-faint:  #8A908A;
-  --line:       rgba(21, 25, 23, 0.13);
-  --line-soft:  rgba(21, 25, 23, 0.07);
-  --accent:     #0E5C50;
-  --accent-ink: #0B463D;
-  --accent-wash:rgba(14, 92, 80, 0.07);
-  --accent-soft:rgba(14, 92, 80, 0.42);
-  --shadow:     0 1px 2px rgba(21,25,23,.04), 0 8px 28px -14px rgba(21,25,23,.18);
+  --ink:        #0A0A0A;
+  --ink-soft:   #56565A;
+  --ink-faint:  #8C8C90;
+  --line:       rgba(10, 10, 10, 0.15);
+  --line-soft:  rgba(10, 10, 10, 0.06);
+  --accent:     #0A0A0A;
+  --accent-ink: #000000;
+  --accent-wash:rgba(10, 10, 10, 0.05);
+  --accent-soft:rgba(10, 10, 10, 0.38);
+  --shadow:     0 1px 2px rgba(0,0,0,.04), 0 8px 28px -14px rgba(0,0,0,.16);
 
   --display: "Gloock", "Instrument Serif", Georgia, serif;
   --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
@@ -24,18 +24,18 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper:      #101312;
-    --paper-tint: #161A18;
-    --card:       #1A1F1D;
-    --ink:        #E9E6DF;
-    --ink-soft:   #A3A9A3;
-    --ink-faint:  #777E78;
-    --line:       rgba(233, 230, 223, 0.14);
-    --line-soft:  rgba(233, 230, 223, 0.07);
-    --accent:     #86CBB6;
-    --accent-ink: #A6DCCA;
-    --accent-wash:rgba(134, 203, 182, 0.10);
-    --accent-soft:rgba(134, 203, 182, 0.45);
+    --paper:      #0B0B0C;
+    --paper-tint: #141415;
+    --card:       #18181A;
+    --ink:        #F2F2F0;
+    --ink-soft:   #A8A8A6;
+    --ink-faint:  #78787A;
+    --line:       rgba(242, 242, 240, 0.17);
+    --line-soft:  rgba(242, 242, 240, 0.08);
+    --accent:     #F2F2F0;
+    --accent-ink: #FFFFFF;
+    --accent-wash:rgba(242, 242, 240, 0.09);
+    --accent-soft:rgba(242, 242, 240, 0.40);
     --shadow:     0 1px 2px rgba(0,0,0,.3), 0 10px 30px -16px rgba(0,0,0,.6);
   }
 }
@@ -176,10 +176,11 @@ a { color: inherit; }
   background-position: center, right center;
   background-size: cover, cover;
   background-repeat: no-repeat;
-  opacity: .9;
+  filter: grayscale(1) contrast(1.12);
+  opacity: .3;
 }
 @media (prefers-color-scheme: dark) {
-  .backdrop::before { filter: brightness(.58) saturate(.72); opacity: .7; }
+  .backdrop::before { filter: grayscale(1) brightness(.5); opacity: .3; }
 }
 @media (max-width: 720px) {
   .backdrop::before {
@@ -190,6 +191,35 @@ a { color: inherit; }
 }
 
 .intro__inner { position: relative; }
+.intro__col { min-width: 0; }
+.intro__inner--portrait {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(220px, 25vw, 330px);
+  gap: clamp(28px, 4.5vw, 64px);
+  align-items: stretch;
+}
+.intro__inner--portrait .intro__col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.intro__portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: clamp(340px, 56vh, 560px);
+  object-fit: cover;
+  object-position: 50% 50%;
+  filter: grayscale(1) contrast(1.06);
+}
+.intro__inner--portrait .intro__name { font-size: clamp(34px, min(10.6vw, 17vh), 142px); }
+@media (max-width: 760px) {
+  .intro__inner--portrait { grid-template-columns: 1fr; gap: clamp(20px, 3.4vh, 30px); }
+  .intro__portrait { min-height: 0; aspect-ratio: 16 / 10; max-height: 26vh; }
+  .intro__inner--portrait .intro__name { font-size: clamp(34px, min(15.4vw, 17vh), 142px); }
+}
+
+.intro .wrap { width: min(1240px, 94vw); }
 
 .intro__rule {
   height: 1px;
@@ -470,13 +500,11 @@ a { color: inherit; }
   object-fit: contain;
   object-position: left top;
   margin-top: 2px;
-  opacity: .88;
+  opacity: .9;
+  filter: grayscale(1) contrast(1.05);
 }
 @media (prefers-color-scheme: dark) {
-
-  .edu__logo { opacity: 1; filter: brightness(1.35) saturate(1.05); }
-
-  .edu__logo[src$="harvard.svg"] { filter: brightness(.92) saturate(1); }
+  .edu__logo { opacity: 1; filter: grayscale(1) invert(1) contrast(.95); }
 }
 .edu__item + .edu__item { border-top: 1px solid var(--line-soft); padding-top: 18px; }
 .edu__item p { margin: 0; }

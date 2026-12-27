@@ -8,7 +8,9 @@ const CONTENT = {
 
     meta: "Bioengineering PhD student\nHarvard SEAS",
 
-    cue: "Scroll \u2193"
+    cue: "Scroll \u2193",
+    portrait: "assets/portrait.jpg",
+    portraitAlt: "Portrait of Jiarui (Julie) Liu"
   },
 
   hero: {
@@ -23,7 +25,7 @@ const CONTENT = {
 
     ctaLabel: "Say hello",
 
-    photo: "assets/profile.jpg",
+    photo: "",
     photoAlt: "Portrait of Jiarui (Julie) Liu"
   },
 

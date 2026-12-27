@@ -78,6 +78,15 @@
 
     setText("intro-cue", C.intro.cue || "");
 
+    if (C.intro.portrait) {
+      var inner = $("intro-inner");
+      var portrait = el("img", "intro__portrait");
+      portrait.src = C.intro.portrait;
+      portrait.alt = C.intro.portraitAlt || "";
+      inner.appendChild(portrait);
+      inner.classList.add("intro__inner--portrait");
+    }
+
     (function () {
       var inner = introSec.querySelector(".intro__inner");
       var backdrop = document.getElementById("backdrop");
