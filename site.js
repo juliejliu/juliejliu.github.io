@@ -406,39 +406,55 @@
     var dots = $("carousel-dots");
     var prev = $("carousel-prev");
     var next = $("carousel-next");
-    var slides = plist.children;
-    if (!shell || !slides.length) return;
+    var slides = Array.prototype.slice.call(plist.children);
+    var n = slides.length;
+    if (!shell || !n) return;
 
     var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
     var index = 0;
     var timer = null;
     var held = 0;
 
-    function maxIndex() {
-      var last = slides[slides.length - 1];
-      var limit = last.offsetLeft + last.offsetWidth - plist.clientWidth;
-      var i = slides.length - 1;
-      while (i > 0 && slides[i].offsetLeft > limit + 2) i--;
-      return i;
+    function offset(i) {
+      var d = i - index;
+      if (d > n / 2) d -= n;
+      if (d < -n / 2) d += n;
+      return d;
     }
 
-    function goTo(i, smooth) {
-      var top = maxIndex();
-      if (i > top) i = 0;
-      if (i < 0) i = top;
-      index = i;
-      plist.scrollTo({
-        left: slides[i].offsetLeft - plist.offsetLeft,
-        behavior: smooth && !calm.matches ? "smooth" : "auto"
+    function layout() {
+      slides.forEach(function (slide, i) {
+        var d = offset(i);
+        var far = Math.abs(d);
+        slide.style.transform =
+          "translateX(-50%) translateX(" + (d * 66) + "%)" +
+          " rotateY(" + (-d * 24) + "deg)" +
+          " scale(" + (far ? 0.82 : 1) + ")";
+        slide.style.zIndex = String(20 - far * 2);
+        slide.classList.toggle("is-front", far === 0);
+        slide.classList.toggle("is-side", far === 1);
+        slide.classList.toggle("is-out", far > 1);
+        if (far !== 0 && slide.open) slide.open = false;
       });
-      mark();
-    }
-
-    function mark() {
       Array.prototype.forEach.call(dots.children, function (d, i) {
         d.classList.toggle("is-on", i === index);
         d.setAttribute("aria-current", i === index ? "true" : "false");
       });
+    }
+
+    function measure() {
+      var tall = 0;
+      slides.forEach(function (slide) {
+        var h = slide.offsetHeight;
+        if (h > tall) tall = h;
+      });
+      if (tall) plist.style.height = tall + 12 + "px";
+    }
+
+    function goTo(i) {
+      index = ((i % n) + n) % n;
+      layout();
+      measure();
     }
 
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
@@ -446,7 +462,7 @@
     function play() {
       stop();
       if (calm.matches || held || document.hidden) return;
-      timer = setInterval(function () { goTo(index + 1, true); }, 3000);
+      timer = setInterval(function () { goTo(index + 1); }, 1500);
     }
 
     function hold(on) {
@@ -454,33 +470,26 @@
       if (held) stop(); else play();
     }
 
-    function buildDots() {
-      var want = maxIndex() + 1;
-      if (dots.children.length === want) return;
-      dots.textContent = "";
-      for (var i = 0; i < want; i++) {
-        (function (n) {
-          var d = el("button", "carousel__dot");
-          d.type = "button";
-          d.setAttribute("aria-label", "Project " + (n + 1));
-          d.addEventListener("click", function () { goTo(n, true); });
-          dots.appendChild(d);
-        })(i);
-      }
+    for (var i = 0; i < n; i++) {
+      (function (k) {
+        var d = el("button", "carousel__dot");
+        d.type = "button";
+        d.setAttribute("aria-label", "Project " + (k + 1));
+        d.addEventListener("click", function () { goTo(k); });
+        dots.appendChild(d);
+      })(i);
     }
-    buildDots();
 
-    var resized = null;
-    window.addEventListener("resize", function () {
-      if (resized) clearTimeout(resized);
-      resized = setTimeout(function () {
-        buildDots();
-        goTo(Math.min(index, maxIndex()), false);
-      }, 150);
+    prev.addEventListener("click", function () { goTo(index - 1); });
+    next.addEventListener("click", function () { goTo(index + 1); });
+
+    slides.forEach(function (slide, i) {
+      slide.addEventListener("click", function (e) {
+        if (offset(i) === 0) return;
+        e.preventDefault();
+        goTo(i);
+      });
     });
-
-    prev.addEventListener("click", function () { goTo(index - 1, true); });
-    next.addEventListener("click", function () { goTo(index + 1, true); });
 
     shell.addEventListener("pointerenter", function () { hold(true); });
     shell.addEventListener("pointerleave", function () { hold(false); });
@@ -488,34 +497,42 @@
     shell.addEventListener("focusout", function () {
       if (!shell.contains(document.activeElement)) hold(false);
     });
-    plist.addEventListener("pointerdown", function () { hold(true); });
-    window.addEventListener("pointerup", function () { hold(false); });
+
+    var dragX = 0, dragging = false;
+    plist.addEventListener("pointerdown", function (e) {
+      dragging = true;
+      dragX = e.clientX;
+      plist.classList.add("is-held");
+      hold(true);
+    });
+    window.addEventListener("pointerup", function (e) {
+      if (!dragging) return;
+      dragging = false;
+      plist.classList.remove("is-held");
+      var dx = e.clientX - dragX;
+      if (dx < -45) goTo(index + 1);
+      else if (dx > 45) goTo(index - 1);
+      hold(false);
+    });
 
     var opened = false;
     plist.addEventListener("toggle", function () {
       var any = !!plist.querySelector(".project[open]");
+      measure();
       if (any === opened) return;
       opened = any;
       hold(any);
     }, true);
 
-    plist.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowRight") { e.preventDefault(); goTo(index + 1, true); }
-      if (e.key === "ArrowLeft") { e.preventDefault(); goTo(index - 1, true); }
+    shell.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); goTo(index + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); goTo(index - 1); }
     });
 
-    var idle = null;
-    plist.addEventListener("scroll", function () {
-      if (idle) clearTimeout(idle);
-      idle = setTimeout(function () {
-        var near = 0, best = Infinity;
-        Array.prototype.forEach.call(slides, function (slide, i) {
-          var d = Math.abs(slide.offsetLeft - plist.offsetLeft - plist.scrollLeft);
-          if (d < best) { best = d; near = i; }
-        });
-        index = near;
-        mark();
-      }, 120);
+    var resized = null;
+    window.addEventListener("resize", function () {
+      if (resized) clearTimeout(resized);
+      resized = setTimeout(function () { plist.style.height = ""; measure(); }, 150);
     });
 
     document.addEventListener("visibilitychange", function () {
@@ -530,7 +547,8 @@
       }, { threshold: 0.15 }).observe(shell);
     }
 
-    mark();
+    goTo(0);
+    setTimeout(measure, 400);
     play();
   })();
 
