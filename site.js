@@ -462,7 +462,7 @@
     function play() {
       stop();
       if (calm.matches || held || document.hidden) return;
-      timer = setInterval(function () { goTo(index + 1); }, 1500);
+      timer = setInterval(function () { goTo(index + 1); }, 2500);
     }
 
     function hold(on) {
