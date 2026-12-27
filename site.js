@@ -427,9 +427,9 @@
         var d = offset(i);
         var far = Math.abs(d);
         slide.style.transform =
-          "translateX(-50%) translateX(" + (d * 66) + "%)" +
-          " rotateY(" + (-d * 24) + "deg)" +
-          " scale(" + (far ? 0.82 : 1) + ")";
+          "translateX(-50%) translateX(" + (d * 62) + "%)" +
+          " rotateY(" + (-d * 26) + "deg)" +
+          " scale(" + (far ? 0.74 : 1) + ")";
         slide.style.zIndex = String(20 - far * 2);
         slide.classList.toggle("is-front", far === 0);
         slide.classList.toggle("is-side", far === 1);
