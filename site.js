@@ -37,7 +37,7 @@
       if (m) {
         var a = el("a", "inlink", m[1]);
         a.href = m[2];
-        if (m[2].slice(0, 7) !== "mailto:") {
+        if (m[2].slice(0, 7) !== "mailto:" && m[2].charAt(0) !== "#") {
           a.rel = "noopener";
           a.target = "_blank";
         }
@@ -347,7 +347,7 @@
 
   function placePop(g) {
     var pop = g.querySelector(".gloss__pop");
-    var card = g.closest ? g.closest(".project") : null;
+    var card = g.closest ? g.closest(".projgroup__items") : null;
     if (!pop || !card) return;
 
     var gr = g.getBoundingClientRect(), cr = card.getBoundingClientRect();
@@ -366,31 +366,38 @@
       Math.max(10, Math.min(gLeft - left + 10, popW - 22)) + "px");
   }
 
+  var projGroups = [];
   C.research.projects.forEach(function (p) {
-    var card = el("details", "project");
-
-    var face = el("summary", "project__face");
-    face.appendChild(el("span", "project__year", p.year));
-    var h = el("h3", "project__title");
-    h.appendChild(glossedTitle(p.title, p.terms));
-    face.appendChild(h);
-    face.appendChild(el("span", "project__more", "Details"));
-    card.appendChild(face);
-
-    var body = el("div", "project__body");
-    var rows = [["Institution", p.institution], ["Advisor", p.advisor],
-                ["Dates", p.dates], ["Location", p.location]];
-    var dl = el("dl", "project__meta");
-    rows.forEach(function (r) {
-      if (!r[1]) return;
-      dl.appendChild(el("dt", null, r[0]));
-      dl.appendChild(el("dd", null, r[1]));
-    });
-    body.appendChild(dl);
-
-    card.appendChild(body);
-    plist.appendChild(card);
+    var last = projGroups[projGroups.length - 1];
+    if (last && last.institution === p.institution) last.items.push(p);
+    else projGroups.push({ institution: p.institution, location: p.location, items: [p] });
   });
+
+  projGroups.forEach(function (g) {
+    var group = el("div", "projgroup");
+
+    var rail = el("div", "projgroup__rail");
+    rail.appendChild(el("p", "projgroup__inst", g.institution));
+    if (g.location) rail.appendChild(el("p", "projgroup__place", g.location));
+    group.appendChild(rail);
+
+    var items = el("div", "projgroup__items");
+    g.items.forEach(function (p) {
+      var item = el("article", "project");
+      var h = el("h3", "project__title");
+      h.appendChild(glossedTitle(p.title, p.terms));
+      item.appendChild(h);
+      if (p.dates) item.appendChild(el("p", "project__when", p.dates));
+      items.appendChild(item);
+    });
+    group.appendChild(items);
+
+    plist.appendChild(group);
+  });
+
+  var rOutro = $("research-outro");
+  if (C.research.outro) { rOutro.textContent = ""; linkify(rOutro, C.research.outro); }
+  else if (rOutro) { rOutro.parentNode.removeChild(rOutro); }
 
   plist.addEventListener("mouseover", function (e) {
     var g = e.target.closest && e.target.closest(".gloss");
@@ -556,7 +563,7 @@
     var targets = document.querySelectorAll(
       ".hero__name, .hero__tagline, .hero__affil, .hero__status, .hero__cta, " +
       ".section .eyebrow, .question, .lede, .stat, .about__grid, .card, .edu__item, " +
-      ".project, .pubgroup, .skill, .honor, .contact__blurb, .contact__email, .contact__links"
+      ".projgroup, .pubgroup, .skill, .honor, .contact__blurb, .contact__email, .contact__links"
     );
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {

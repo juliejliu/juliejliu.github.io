@@ -126,12 +126,52 @@ const CONTENT = {
 
     intro: "",
 
+    outro: "Curious about any of these? [Get in touch](#contact) — I am happy to talk through the details.",
+
     projects: [
       {
-        year: "2025",
+        title: "Lineage Specification in iPSC-derived Human Vascular Organoids",
+        institution: "Peking University",
+        location: "Beijing, China",
+        dates: "Aug 2024 – Jul 2026",
+        terms: [
+          { term: "Lineage Specification",
+            def: "The step at which a cell commits to one identity rather than another — here, whether a blood-vessel cell becomes arterial, venous or lymphatic." },
+          { term: "iPSC",
+            def: "Induced pluripotent stem cell: an ordinary adult cell reprogrammed back to an embryonic-like state, from which almost any human cell type can be made." },
+          { term: "Vascular Organoids",
+            def: "Millimetre-scale three-dimensional tissues grown from stem cells that self-organise into blood vessels — endothelial cells forming the lumen, mural cells wrapped around them." }
+        ]
+      },
+      {
+        title: "Generation of Vascular Organoids from human iPSCs via Orthogonal Transcription Factor Induction",
+        institution: "Peking University",
+        location: "Beijing, China",
+        dates: "Aug 2024 – Jan 2025",
+        terms: [
+          { term: "Vascular Organoids",
+            def: "Millimetre-scale three-dimensional tissues grown from stem cells that self-organise into blood vessels — endothelial cells forming the lumen, mural cells wrapped around them." },
+          { term: "Orthogonal",
+            def: "Two switches that do not interfere: either can be turned on, off or part-way without moving the other, so two cell types can be dialled independently in the same culture." },
+          { term: "Transcription Factor Induction",
+            def: "Switching on a DNA-binding protein that controls whole sets of genes — usually with a drug added to the medium — to push stem cells down a chosen lineage at a time of your choosing." }
+        ]
+      },
+      {
+        title: "A Novel Quantitative Angiogenesis Assay Based on Visualized Vascular Organoid for Drug Screening",
+        institution: "Peking University",
+        location: "Beijing, China",
+        dates: "Jun 2023 – Jun 2024",
+        terms: [
+          { term: "Quantitative Angiogenesis Assay",
+            def: "Angiogenesis is the growth of new blood vessels out of existing ones. A quantitative assay turns that response into a number that can be compared between conditions, rather than an image someone has to judge by eye." },
+          { term: "Visualized Vascular Organoid",
+            def: "An organoid whose cell types carry fluorescent markers, so endothelial and mural cells can be told apart under a microscope without staining." }
+        ]
+      },
+      {
         title: "Multi-Omic Dissection of MEN1 Frameshift Mutants in Colorectal Cancer using AKP organoids",
         institution: "MIT Koch Institute",
-        advisor: "Dr. Yadira Soto-Feliciano",
         location: "Cambridge, Massachusetts",
         dates: "Mar – Sep 2025",
         terms: [
@@ -146,42 +186,8 @@ const CONTENT = {
         ]
       },
       {
-        year: "2024 – 2026",
-        title: "Lineage Specification in iPSC-derived Human Vascular Organoids",
-        institution: "Peking University",
-        advisor: "Dr. Kai Wang",
-        location: "Beijing, China",
-        dates: "Aug 2024 – Jul 2026",
-        terms: [
-          { term: "Lineage Specification",
-            def: "The step at which a cell commits to one identity rather than another — here, whether a blood-vessel cell becomes arterial, venous or lymphatic." },
-          { term: "iPSC",
-            def: "Induced pluripotent stem cell: an ordinary adult cell reprogrammed back to an embryonic-like state, from which almost any human cell type can be made." },
-          { term: "Vascular Organoids",
-            def: "Millimetre-scale three-dimensional tissues grown from stem cells that self-organise into blood vessels — endothelial cells forming the lumen, mural cells wrapped around them." }
-        ]
-      },
-      {
-        year: "2024 – 2025",
-        title: "Generation of Vascular Organoids from human iPSCs via Orthogonal Transcription Factor Induction",
-        institution: "Peking University",
-        advisor: "Dr. Kai Wang",
-        location: "Beijing, China",
-        dates: "Aug 2024 – Jan 2025",
-        terms: [
-          { term: "Vascular Organoids",
-            def: "Millimetre-scale three-dimensional tissues grown from stem cells that self-organise into blood vessels — endothelial cells forming the lumen, mural cells wrapped around them." },
-          { term: "Orthogonal",
-            def: "Two switches that do not interfere: either can be turned on, off or part-way without moving the other, so two cell types can be dialled independently in the same culture." },
-          { term: "Transcription Factor Induction",
-            def: "Switching on a DNA-binding protein that controls whole sets of genes — usually with a drug added to the medium — to push stem cells down a chosen lineage at a time of your choosing." }
-        ]
-      },
-      {
-        year: "2024",
         title: "Optimized Cerebral Organoid Culture and CRISPR-Mediated Fluorescent Tagging for oRG Cell",
         institution: "Westlake University",
-        advisor: "Dr. Hongtao Yu",
         location: "Hangzhou, China",
         dates: "Jul – Aug 2024",
         terms: [
@@ -191,20 +197,6 @@ const CONTENT = {
             def: "Using CRISPR to cut the genome at a chosen gene and insert the code for a fluorescent protein there, so any cell switching that gene on lights up and can be watched while it is still alive." },
           { term: "oRG Cell",
             def: "Outer radial glia: a progenitor abundant in the developing human cortex and scarce in mice, and part of why the human brain grows as large and as folded as it does." }
-        ]
-      },
-      {
-        year: "2023 – 2024",
-        title: "A Novel Quantitative Angiogenesis Assay Based on Visualized Vascular Organoid for Drug Screening",
-        institution: "Peking University",
-        advisor: "Dr. Kai Wang",
-        location: "Beijing, China",
-        dates: "Jun 2023 – Jun 2024",
-        terms: [
-          { term: "Quantitative Angiogenesis Assay",
-            def: "Angiogenesis is the growth of new blood vessels out of existing ones. A quantitative assay turns that response into a number that can be compared between conditions, rather than an image someone has to judge by eye." },
-          { term: "Visualized Vascular Organoid",
-            def: "An organoid whose cell types carry fluorescent markers, so endothelial and mural cells can be told apart under a microscope without staining." }
         ]
       }
     ]
