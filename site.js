@@ -37,7 +37,7 @@
       if (m) {
         var a = el("a", "inlink", m[1]);
         a.href = m[2];
-        if (m[2].slice(0, 7) !== "mailto:" && m[2].charAt(0) !== "#") {
+        if (m[2].slice(0, 7) !== "mailto:") {
           a.rel = "noopener";
           a.target = "_blank";
         }
@@ -316,7 +316,7 @@
   else if (rIntro) { rIntro.parentNode.removeChild(rIntro); }
 
   var plist = $("chapter-list");
-  plist.className = "projects";
+  plist.className = "projects carousel__track";
 
   function glossedTitle(title, terms) {
     var frag = document.createDocumentFragment();
@@ -347,7 +347,7 @@
 
   function placePop(g) {
     var pop = g.querySelector(".gloss__pop");
-    var card = g.closest ? g.closest(".projgroup__items") : null;
+    var card = g.closest ? g.closest(".project") : null;
     if (!pop || !card) return;
 
     var gr = g.getBoundingClientRect(), cr = card.getBoundingClientRect();
@@ -366,38 +366,31 @@
       Math.max(10, Math.min(gLeft - left + 10, popW - 22)) + "px");
   }
 
-  var projGroups = [];
   C.research.projects.forEach(function (p) {
-    var last = projGroups[projGroups.length - 1];
-    if (last && last.institution === p.institution) last.items.push(p);
-    else projGroups.push({ institution: p.institution, location: p.location, items: [p] });
-  });
+    var card = el("details", "project");
 
-  projGroups.forEach(function (g) {
-    var group = el("div", "projgroup");
+    var face = el("summary", "project__face");
+    face.appendChild(el("span", "project__year", p.year));
+    var h = el("h3", "project__title");
+    h.appendChild(glossedTitle(p.title, p.terms));
+    face.appendChild(h);
+    face.appendChild(el("span", "project__more", "Details"));
+    card.appendChild(face);
 
-    var rail = el("div", "projgroup__rail");
-    rail.appendChild(el("p", "projgroup__inst", g.institution));
-    if (g.location) rail.appendChild(el("p", "projgroup__place", g.location));
-    group.appendChild(rail);
-
-    var items = el("div", "projgroup__items");
-    g.items.forEach(function (p) {
-      var item = el("article", "project");
-      var h = el("h3", "project__title");
-      h.appendChild(glossedTitle(p.title, p.terms));
-      item.appendChild(h);
-      if (p.dates) item.appendChild(el("p", "project__when", p.dates));
-      items.appendChild(item);
+    var body = el("div", "project__body");
+    var rows = [["Institution", p.institution], ["Advisor", p.advisor],
+                ["Dates", p.dates], ["Location", p.location]];
+    var dl = el("dl", "project__meta");
+    rows.forEach(function (r) {
+      if (!r[1]) return;
+      dl.appendChild(el("dt", null, r[0]));
+      dl.appendChild(el("dd", null, r[1]));
     });
-    group.appendChild(items);
+    body.appendChild(dl);
 
-    plist.appendChild(group);
+    card.appendChild(body);
+    plist.appendChild(card);
   });
-
-  var rOutro = $("research-outro");
-  if (C.research.outro) { rOutro.textContent = ""; linkify(rOutro, C.research.outro); }
-  else if (rOutro) { rOutro.parentNode.removeChild(rOutro); }
 
   plist.addEventListener("mouseover", function (e) {
     var g = e.target.closest && e.target.closest(".gloss");
@@ -407,6 +400,139 @@
     var g = e.target.closest && e.target.closest(".gloss");
     if (g) placePop(g);
   });
+
+  (function () {
+    var shell = $("projects-carousel");
+    var dots = $("carousel-dots");
+    var prev = $("carousel-prev");
+    var next = $("carousel-next");
+    var slides = plist.children;
+    if (!shell || !slides.length) return;
+
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var index = 0;
+    var timer = null;
+    var held = 0;
+
+    function maxIndex() {
+      var last = slides[slides.length - 1];
+      var limit = last.offsetLeft + last.offsetWidth - plist.clientWidth;
+      var i = slides.length - 1;
+      while (i > 0 && slides[i].offsetLeft > limit + 2) i--;
+      return i;
+    }
+
+    function goTo(i, smooth) {
+      var top = maxIndex();
+      if (i > top) i = 0;
+      if (i < 0) i = top;
+      index = i;
+      plist.scrollTo({
+        left: slides[i].offsetLeft - plist.offsetLeft,
+        behavior: smooth && !calm.matches ? "smooth" : "auto"
+      });
+      mark();
+    }
+
+    function mark() {
+      Array.prototype.forEach.call(dots.children, function (d, i) {
+        d.classList.toggle("is-on", i === index);
+        d.setAttribute("aria-current", i === index ? "true" : "false");
+      });
+    }
+
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+
+    function play() {
+      stop();
+      if (calm.matches || held || document.hidden) return;
+      timer = setInterval(function () { goTo(index + 1, true); }, 3000);
+    }
+
+    function hold(on) {
+      held = Math.max(0, held + (on ? 1 : -1));
+      if (held) stop(); else play();
+    }
+
+    function buildDots() {
+      var want = maxIndex() + 1;
+      if (dots.children.length === want) return;
+      dots.textContent = "";
+      for (var i = 0; i < want; i++) {
+        (function (n) {
+          var d = el("button", "carousel__dot");
+          d.type = "button";
+          d.setAttribute("aria-label", "Project " + (n + 1));
+          d.addEventListener("click", function () { goTo(n, true); });
+          dots.appendChild(d);
+        })(i);
+      }
+    }
+    buildDots();
+
+    var resized = null;
+    window.addEventListener("resize", function () {
+      if (resized) clearTimeout(resized);
+      resized = setTimeout(function () {
+        buildDots();
+        goTo(Math.min(index, maxIndex()), false);
+      }, 150);
+    });
+
+    prev.addEventListener("click", function () { goTo(index - 1, true); });
+    next.addEventListener("click", function () { goTo(index + 1, true); });
+
+    shell.addEventListener("pointerenter", function () { hold(true); });
+    shell.addEventListener("pointerleave", function () { hold(false); });
+    shell.addEventListener("focusin", function () { hold(true); });
+    shell.addEventListener("focusout", function () {
+      if (!shell.contains(document.activeElement)) hold(false);
+    });
+    plist.addEventListener("pointerdown", function () { hold(true); });
+    window.addEventListener("pointerup", function () { hold(false); });
+
+    var opened = false;
+    plist.addEventListener("toggle", function () {
+      var any = !!plist.querySelector(".project[open]");
+      if (any === opened) return;
+      opened = any;
+      hold(any);
+    }, true);
+
+    plist.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); goTo(index + 1, true); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); goTo(index - 1, true); }
+    });
+
+    var idle = null;
+    plist.addEventListener("scroll", function () {
+      if (idle) clearTimeout(idle);
+      idle = setTimeout(function () {
+        var near = 0, best = Infinity;
+        Array.prototype.forEach.call(slides, function (slide, i) {
+          var d = Math.abs(slide.offsetLeft - plist.offsetLeft - plist.scrollLeft);
+          if (d < best) { best = d; near = i; }
+        });
+        index = near;
+        mark();
+      }, 120);
+    });
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stop(); else play();
+    });
+
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) play(); else stop();
+        });
+      }, { threshold: 0.15 }).observe(shell);
+    }
+
+    mark();
+    play();
+  })();
 
   document.addEventListener("click", function (e) {
     var g = e.target.closest && e.target.closest(".gloss");
@@ -563,7 +689,7 @@
     var targets = document.querySelectorAll(
       ".hero__name, .hero__tagline, .hero__affil, .hero__status, .hero__cta, " +
       ".section .eyebrow, .question, .lede, .stat, .about__grid, .card, .edu__item, " +
-      ".projgroup, .pubgroup, .skill, .honor, .contact__blurb, .contact__email, .contact__links"
+      ".carousel, .pubgroup, .skill, .honor, .contact__blurb, .contact__email, .contact__links"
     );
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
