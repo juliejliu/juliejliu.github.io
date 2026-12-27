@@ -619,8 +619,8 @@ a { color: inherit; }
   transform-origin: 50% 50%;
   transform: translateX(-50%);
   will-change: transform, opacity;
-  transition: transform .62s cubic-bezier(.22, .72, .24, 1),
-              opacity .62s cubic-bezier(.22, .72, .24, 1);
+  transition: transform .95s cubic-bezier(.26, .66, .2, 1),
+              opacity .95s cubic-bezier(.26, .66, .2, 1);
 }
 .projects > .project.is-front { box-shadow: var(--shadow); border-color: var(--line); }
 .projects > .project.is-side { opacity: .4; }
