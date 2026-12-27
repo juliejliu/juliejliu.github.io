@@ -48,6 +48,37 @@
     });
   }
 
+  var themeRoot = document.documentElement;
+  var themeBtn = $("theme-toggle");
+
+  function activeTheme() {
+    var set = themeRoot.getAttribute("data-theme");
+    if (set === "dark" || set === "light") return set;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark" : "light";
+  }
+
+  function labelTheme() {
+    var next = activeTheme() === "dark" ? "light" : "dark";
+    themeBtn.setAttribute("aria-label", "Switch to " + next + " theme");
+    themeBtn.setAttribute("title", "Switch to " + next + " theme");
+  }
+
+  if (themeBtn) {
+    labelTheme();
+    themeBtn.addEventListener("click", function () {
+      var next = activeTheme() === "dark" ? "light" : "dark";
+      themeRoot.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      labelTheme();
+    });
+    if (window.matchMedia) {
+      window.matchMedia("(prefers-color-scheme: dark)").addEventListener
+        ? window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", labelTheme)
+        : null;
+    }
+  }
+
   var navList = $("nav-list");
   C.nav.forEach(function (item) {
     var li = el("li");
@@ -248,9 +279,31 @@
   setText("interests-question", C.interests.question);
   setText("interests-intro", C.interests.intro);
   var cards = $("interest-cards");
+  var ICONS = {
+    organoid: '<circle cx="13" cy="15.5" r="8.4"/><circle cx="10.2" cy="13.6" r="2.3"/><circle cx="15.8" cy="17.4" r="2.3"/><circle cx="15.4" cy="11.6" r="1.5"/><circle cx="23.4" cy="5.2" r="2.3"/><path d="M21.8 6.9 17.6 10.6"/>',
+    probe: '<circle cx="14" cy="15" r="7.8"/><circle cx="14" cy="15" r="2.4"/><path d="M14 3.4v3.6M14 23v3.6M2.6 15h3.6M21.8 15h3.6"/>',
+    network: '<circle cx="5.4" cy="8" r="2.1"/><circle cx="5.4" cy="20.4" r="2.1"/><circle cx="14" cy="14.2" r="2.1"/><circle cx="22.6" cy="8" r="2.1"/><circle cx="22.6" cy="20.4" r="2.1"/><path d="M7.2 9.2 12.2 12.9M7.2 19.2 12.2 15.5M15.8 12.9 20.8 9.2M15.8 15.5 20.8 19.2"/>',
+    blocks: '<rect x="3.4" y="15.2" width="9.2" height="9.2" rx="1.4"/><rect x="15.4" y="15.2" width="9.2" height="9.2" rx="1.4"/><rect x="9.4" y="3.6" width="9.2" height="9.2" rx="1.4"/>'
+  };
+
+  function iconSvg(name) {
+    if (!name || !ICONS[name]) return null;
+    var wrap = el("span", "card__icon");
+    wrap.innerHTML = '<svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" ' +
+      'fill="none" stroke="currentColor" stroke-width="1.15" ' +
+      'stroke-linecap="round" stroke-linejoin="round">' + ICONS[name] + '</svg>';
+    return wrap;
+  }
+
   C.interests.cards.forEach(function (c, i) {
     var li = el("li", "card");
-    li.appendChild(el("span", "card__num", String(i + 1).padStart(2, "0")));
+
+    var head = el("div", "card__head");
+    var ic = iconSvg(c.icon);
+    if (ic) head.appendChild(ic);
+    head.appendChild(el("span", "card__num", String(i + 1).padStart(2, "0")));
+    li.appendChild(head);
+
     li.appendChild(el("h2", "card__title", c.title));
     li.appendChild(el("p", "card__detail", c.detail));
     cards.appendChild(li);
@@ -368,41 +421,55 @@
 
   setText("publications-heading", C.publications.heading);
   var pubs = $("pub-list");
+  var pubGroups = [];
   C.publications.items.forEach(function (p) {
-    var li = el("li", "pub");
-
-    var rail = el("div", "pub__rail");
-    rail.appendChild(el("span", "pub__venue", p.venue));
-    rail.appendChild(el("span", "pub__year", p.year));
-    li.appendChild(rail);
-
-    var main = el("div", "pub__main");
-
-    var titleP = el("h3", "pub__title");
-    if (p.link) {
-      var a = el("a", "pub__link", p.title);
-      a.href = p.link;
-      a.rel = "noopener";
-      a.target = "_blank";
-      titleP.appendChild(a);
-    } else {
-      titleP.textContent = p.title;
+    var g = pubGroups[pubGroups.length - 1];
+    if (!g || g.year !== p.year) {
+      g = { year: p.year, items: [] };
+      pubGroups.push(g);
     }
-    main.appendChild(titleP);
+    g.items.push(p);
+  });
 
-    var authors = el("p", "pub__authors");
-    bold(authors, p.authors);
-    main.appendChild(authors);
+  pubGroups.forEach(function (group) {
+    var li = el("li", "pubgroup");
+    li.appendChild(el("p", "pubgroup__year", group.year));
 
-    var meta = el("p", "pub__meta");
-    if (p.note) meta.appendChild(el("span", "pub__cite", p.note));
-    var cites = el("span", "pub__cites");
-    meta.appendChild(cites);
-    main.appendChild(meta);
+    var list = el("div", "pubgroup__items");
 
-    if (p.doi) pubCites[p.doi.toLowerCase()] = cites;
+    group.items.forEach(function (p) {
+      var art = el("article", "pub");
 
-    li.appendChild(main);
+      art.appendChild(el("p", "pub__venue", p.venue));
+
+      var titleP = el("h3", "pub__title");
+      if (p.link) {
+        var a = el("a", "pub__link", p.title);
+        a.href = p.link;
+        a.rel = "noopener";
+        a.target = "_blank";
+        titleP.appendChild(a);
+      } else {
+        titleP.textContent = p.title;
+      }
+      art.appendChild(titleP);
+
+      var authors = el("p", "pub__authors");
+      bold(authors, p.authors);
+      art.appendChild(authors);
+
+      var meta = el("p", "pub__meta");
+      if (p.note) meta.appendChild(el("span", "pub__cite", p.note));
+      var cites = el("span", "pub__cites");
+      meta.appendChild(cites);
+      art.appendChild(meta);
+
+      if (p.doi) pubCites[p.doi.toLowerCase()] = cites;
+
+      list.appendChild(art);
+    });
+
+    li.appendChild(list);
     pubs.appendChild(li);
   });
 
@@ -489,7 +556,7 @@
     var targets = document.querySelectorAll(
       ".hero__name, .hero__tagline, .hero__affil, .hero__status, .hero__cta, " +
       ".section .eyebrow, .question, .lede, .stat, .about__grid, .card, .edu__item, " +
-      ".project, .pub, .skill, .honor, .contact__blurb, .contact__email, .contact__links"
+      ".project, .pubgroup, .skill, .honor, .contact__blurb, .contact__email, .contact__links"
     );
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {

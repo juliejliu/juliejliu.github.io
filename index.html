@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+<script>(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -32,7 +33,15 @@
 
 <header class="nav" id="nav">
   <div class="nav__inner">
-    <a class="nav__mark" href="#top"><span>Jiarui (Julie) Liu</span></a>
+    <div class="nav__left">
+      <a class="nav__mark" href="#top"><span>Jiarui (Julie) Liu</span></a>
+      <button class="nav__theme" id="theme-toggle" type="button" aria-label="Switch theme">
+        <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+          <circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.3"/>
+          <path d="M10 2.8a7.2 7.2 0 0 1 0 14.4z" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
     <nav aria-label="Sections">
       <ul class="nav__list" id="nav-list"></ul>
     </nav>

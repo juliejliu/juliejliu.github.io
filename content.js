@@ -100,18 +100,22 @@ const CONTENT = {
     cards: [
       {
         title: "Reconstruct",
+        icon: "organoid",
         detail: "Build human stem cell–based systems that recreate the tissue contexts in which cell identity emerges and changes."
       },
       {
         title: "Interrogate",
+        icon: "probe",
         detail: "Make cell-state transitions observable, perturbable, and quantitatively interpretable."
       },
       {
         title: "Decode",
+        icon: "network",
         detail: "Map the regulatory logic of cell-state transitions, linking transcriptional programs, chromatin states, and environmental signals to cell fate and tissue function."
       },
       {
         title: "Build",
+        icon: "blocks",
         detail: "Translate these principles into functional tissue platforms for generating clinically relevant cell types, modeling disease, enabling drug discovery, and advancing regenerative medicine."
       }
     ]
@@ -215,7 +219,7 @@ const CONTENT = {
         title: "Evolving from organoid to assembloid with enhanced cellular interactions",
         venue: "Cell Organoid",
         year: "2025",
-        note: "Published online",
+        note: "1(2): 9410010",
         doi: "10.26599/CO.2025.9410010",
         link: "https://doi.org/10.26599/CO.2025.9410010"
       },
@@ -297,6 +301,7 @@ const CONTENT = {
     email: "",
     links: [
       { label: "LinkedIn",       url: "https://www.linkedin.com/in/julie-jiarui-liu-profile" },
+      { label: "GitHub",         url: "https://github.com/juliejliu" },
       { label: "Google Scholar", url: "https://scholar.google.com/citations?user=6UZEiQoAAAAJ" },
       { label: "ORCID",          url: "https://orcid.org/0009-0002-5379-0045" },
       { label: "ResearchGate",   url: "https://www.researchgate.net/profile/Jiarui-Julie-Liu" }
